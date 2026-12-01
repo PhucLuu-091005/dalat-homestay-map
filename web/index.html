@@ -1,0 +1,367 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xe Thành Bưởi · Homestay Đà Lạt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root {
+  --bg: #f4f1ea;
+  --panel: #fbfaf6;
+  --ink: #1f2a24;
+  --muted: #66716a;
+  --line: #e2ddd1;
+  --pine: #2f5d47;
+  --pine-soft: #e3ece5;
+  --clay: #c2552f;
+  --clay-soft: #f6e3da;
+  --amber: #b7791f;
+  --amber-soft: #f6ecd6;
+  --grey-soft: #ecebe6;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  font-family: "Be Vietnam Pro", system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.app { display: grid; grid-template-columns: 420px 1fr; height: 100vh; }
+aside {
+  background: var(--panel);
+  border-right: 1px solid var(--line);
+  display: flex; flex-direction: column; min-height: 0;
+}
+header.top { padding: 18px 20px 12px; border-bottom: 1px solid var(--line); }
+header.top h1 { font-size: 17px; margin: 0 0 2px; letter-spacing: -0.01em; }
+header.top p { margin: 0; color: var(--muted); font-size: 12.5px; }
+.picker { padding: 12px 20px; border-bottom: 1px solid var(--line); }
+.picker label { font-size: 11.5px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); font-weight: 600; }
+.picker select, .picker input {
+  width: 100%; margin-top: 6px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 10px;
+  background: #fff; font: inherit; color: var(--ink);
+}
+.dest-info { margin-top: 10px; padding: 10px 12px; background: var(--pine-soft); border-radius: 10px; font-size: 13px; }
+.dest-info b { color: var(--pine); }
+.dest-info .warn { color: var(--clay); }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 20px; border-bottom: 1px solid var(--line); }
+.chip {
+  border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 5px 10px;
+  font: inherit; font-size: 12.5px; color: var(--ink); cursor: pointer;
+}
+.chip[aria-pressed="true"] { background: var(--pine); border-color: var(--pine); color: #fff; }
+.chip select { border: 0; background: transparent; font: inherit; color: inherit; padding: 0; }
+.count { padding: 8px 20px; color: var(--muted); font-size: 12.5px; }
+.list { overflow-y: auto; flex: 1; padding: 0 12px 20px; }
+.card {
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin: 8px 0;
+  cursor: pointer; transition: border-color .15s, box-shadow .15s;
+}
+.card:hover { border-color: #c9c2b2; }
+.card.active { border-color: var(--pine); box-shadow: 0 0 0 2px var(--pine-soft); }
+.card .row1 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+.card h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
+.dist { font-weight: 700; color: var(--pine); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
+.badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.badge { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: var(--grey-soft); color: var(--muted); }
+.badge.yes { background: var(--pine-soft); color: var(--pine); font-weight: 600; }
+.badge.maybe { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
+.badge.no { background: var(--clay-soft); color: var(--clay); font-weight: 600; }
+.badge.star { background: var(--clay); color: #fff; font-weight: 600; }
+.detail { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 13px; display: none; }
+.card.active .detail { display: block; }
+.detail dl { display: grid; grid-template-columns: 92px 1fr; gap: 3px 10px; margin: 0 0 8px; }
+.detail dt { color: var(--muted); }
+.detail dd { margin: 0; }
+.quote { border-left: 3px solid var(--line); padding: 4px 0 4px 10px; margin: 6px 0; color: #38443d; }
+.quote small { display: block; color: var(--muted); margin-top: 2px; }
+.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.links a {
+  font-size: 12.5px; text-decoration: none; color: var(--pine); border: 1px solid var(--pine-soft);
+  background: var(--pine-soft); padding: 4px 9px; border-radius: 8px; font-weight: 500;
+}
+.links a:hover { border-color: var(--pine); }
+#map { height: 100%; width: 100%; background: #e9e6dc; }
+.legend {
+  background: rgba(251,250,246,.95); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
+  font: 12px "Be Vietnam Pro", sans-serif; color: var(--ink); line-height: 1.7;
+}
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
+.leaflet-tooltip { font-family: "Be Vietnam Pro", sans-serif; }
+.market-pin {
+  display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;
+  background: var(--clay); color: #fff; font: 600 12px "Be Vietnam Pro", sans-serif;
+  padding: 4px 9px 4px 6px; border-radius: 999px; border: 2px solid #fff; box-shadow: 0 1px 4px rgba(0,0,0,.3);
+}
+.market-pin::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: #fff; }
+.empty { color: var(--muted); padding: 20px 8px; text-align: center; }
+@media (max-width: 820px) {
+  .app { grid-template-columns: 1fr; grid-template-rows: 42vh 1fr; height: 100dvh; }
+  .mapwrap { order: -1; }
+  aside { border-right: 0; border-top: 1px solid var(--line); }
+  header.top { padding: 12px 16px 8px; }
+  .picker, .filters, .count { padding-left: 16px; padding-right: 16px; }
+  .list { padding: 0 8px 16px; }
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside>
+    <header class="top">
+      <h1>Xe Thành Bưởi → Homestay Đà Lạt</h1>
+      <p>Chọn điểm trả khách. Danh sách homestay xếp theo khoảng cách (đường chim bay).</p>
+    </header>
+    <div class="picker">
+      <label for="dest">Điểm đến của xe</label>
+      <select id="dest"></select>
+      <div class="dest-info" id="destInfo"></div>
+    </div>
+    <div class="filters" id="filters">
+      <span class="chip"><select id="fDist" aria-label="Bán kính">
+        <option value="1">≤ 1 km</option><option value="2" selected>≤ 2 km</option>
+        <option value="3">≤ 3 km</option><option value="5">≤ 5 km</option><option value="99">Tất cả</option>
+      </select></span>
+      <span class="chip"><select id="fPrice" aria-label="Giá tối đa">
+        <option value="99999">Mọi giá</option><option value="350">≤ 350k</option>
+        <option value="500">≤ 500k</option><option value="700">≤ 700k</option>
+      </select></span>
+      <span class="chip"><select id="fSort" aria-label="Sắp xếp">
+        <option value="dist">Gần nhất</option><option value="price">Rẻ nhất</option><option value="rating">Điểm cao</option>
+      </select></span>
+      <button class="chip" id="fEarly" aria-pressed="false">Gửi đồ / check-in sớm</button>
+      <button class="chip" id="fSheet" aria-pressed="false">★ Trong sheet</button>
+      <button class="chip" id="fPlace" aria-pressed="false">Có trên Maps</button>
+    </div>
+    <div class="count" id="count"></div>
+    <div class="list" id="list"></div>
+  </aside>
+  <div class="mapwrap"><div id="map"></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="data.js"></script>
+<script>
+const { destinations, homestays, priceDate } = window.DATA;
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function km(a, b) {
+  const R = 6371, toRad = (d) => d * Math.PI / 180;
+  const dLat = toRad(b.lat - a.lat), dLng = toRad(b.lng - a.lng);
+  const h = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(a.lat)) * Math.cos(toRad(b.lat)) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+const fmtKm = (d) => d < 1 ? Math.round(d * 1000) + " m" : d.toFixed(1).replace(".", ",") + " km";
+
+const STATUS = {
+  yes: ["yes", "Có"], request: ["maybe", "Hỏi trước"], no: ["no", "Không"], unknown: ["", "Chưa rõ"],
+};
+const statusOf = (h) => {
+  if (h.luggage === "yes" || h.early === "yes") return "yes";
+  if (h.luggage === "request" || h.early === "request") return "request";
+  if (h.luggage === "no" && h.early === "no") return "no";
+  return "unknown";
+};
+const COLORS = { yes: "#2f5d47", request: "#b7791f", no: "#c2552f", unknown: "#8d948f" };
+
+const priceText = (h) => {
+  if (h.sheet?.price) return h.sheet.price;
+  if (h.social?.price && !/unknown/i.test(h.social.price)) return h.social.price;
+  if (!h.priceGoogle) return "Chưa có giá";
+  const [a, b] = h.priceGoogle;
+  return (a === b ? `${a}k` : `${a}k – ${b}k`) + " (Google)";
+};
+const priceNum = (h) => h.priceGoogle ? h.priceGoogle[0] : (h.sheet?.price?.match(/\d{3}/)?.[0] ?? 99999) * 1;
+const checkText = (h) => {
+  const ci = h.sheet?.checkin || h.social?.checkin || h.checkin;
+  const co = h.sheet?.checkout || h.social?.checkout || h.checkout;
+  const clean = (v) => v && !/unknown/i.test(v) ? v : "?";
+  return `In ${clean(ci)} · Out ${clean(co)}`;
+};
+
+const map = L.map("map", { zoomControl: true }).setView([11.945, 108.44], 14);
+// CARTO needs a key on file:// and openstreetmap.org does not resolve on this network, so use Esri.
+L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}", {
+  maxZoom: 19,
+  attribution: "Tiles &copy; Esri, HERE, Garmin, &copy; OpenStreetMap contributors",
+}).addTo(map);
+
+const legend = L.control({ position: "bottomright" });
+legend.onAdd = () => {
+  const d = L.DomUtil.create("div", "legend");
+  d.innerHTML = `<i style="background:${COLORS.yes}"></i>Cho gửi đồ / check-in sớm<br>
+    <i style="background:${COLORS.request}"></i>Tùy phòng trống, hỏi trước<br>
+    <i style="background:${COLORS.unknown}"></i>Chưa có thông tin<br>
+    <i style="background:#fff;border:3px solid ${COLORS.request}"></i>Trong sheet<br>
+    <i style="background:#1f2a24;border-radius:2px"></i>Điểm trả khách<br>
+    <i style="background:${getComputedStyle(document.documentElement).getPropertyValue("--clay")}"></i>Chợ Đà Lạt`;
+  return d;
+};
+legend.addTo(map);
+
+const MARKET = { name: "Chợ Đà Lạt", lat: 11.942994, lng: 108.436901 };
+L.marker([MARKET.lat, MARKET.lng], {
+  zIndexOffset: 900,
+  icon: L.divIcon({ className: "", html: '<div class="market-pin">Chợ Đà Lạt</div>', iconSize: null, iconAnchor: [12, 12] }),
+}).bindTooltip("Chợ Đà Lạt").addTo(map);
+
+const destLayer = L.layerGroup().addTo(map);
+const homeLayer = L.layerGroup().addTo(map);
+const ringLayer = L.layerGroup().addTo(map);
+const homeMarkers = new Map();
+
+destinations.forEach((d, i) => {
+  d.idx = i;
+  if (d.lat == null) return;
+  L.circleMarker([d.lat, d.lng], {
+    radius: d.office ? 7 : 4, color: "#1f2a24", weight: 1, fillColor: d.office ? "#1f2a24" : "#fbfaf6", fillOpacity: 1,
+  }).bindTooltip(d.name).on("click", () => { $("dest").value = i; select(i); }).addTo(destLayer);
+});
+
+homestays.forEach((h) => {
+  const st = statusOf(h);
+  const m = L.circleMarker([h.lat, h.lng], {
+    radius: h.shortlist ? 9 : 6, weight: h.shortlist ? 3 : 1.5,
+    color: h.shortlist ? COLORS.request : "#fff", fillColor: COLORS[st], fillOpacity: .9,
+  }).addTo(homeLayer);
+  m.on("click", () => focusHome(h.id, true));
+  homeMarkers.set(h.id, m);
+});
+
+const sel = $("dest");
+const groups = [["Văn phòng", destinations.filter((d) => d.office)], ["Trung chuyển tận nơi", destinations.filter((d) => !d.office)]];
+groups.forEach(([label, arr]) => {
+  const og = document.createElement("optgroup");
+  og.label = label;
+  arr.forEach((d) => {
+    const o = document.createElement("option");
+    o.value = d.idx;
+    o.textContent = `${d.name} · đến ${d.arrive}${d.lat == null ? " · chưa định vị" : ""}`;
+    og.appendChild(o);
+  });
+  sel.appendChild(og);
+});
+
+let current = null, activeId = null;
+const state = { dist: 2, price: 99999, sort: "dist", early: false, sheet: false, place: false };
+
+function select(i) {
+  current = destinations[i];
+  const d = current;
+  ringLayer.clearLayers();
+  const info = [
+    `<b>${esc(d.name)}</b> · ${esc(d.addr)}`,
+    `Đến khoảng <b>${esc(d.arrive)}</b>${d.eta ? " – " + esc(d.eta) : ""}${d.depart ? " (xuất phát " + esc(d.depart) + ")" : ""}`,
+  ];
+  if (d.lat != null) info.push(`Cách chợ Đà Lạt ${fmtKm(km(d, MARKET))}`);
+  if (d.note) info.push(esc(d.note.split("\n")[0]));
+  if (d.lat == null) info.push(`<span class="warn">Google Maps không định vị được điểm này. Danh sách bên dưới không tính khoảng cách.</span>`);
+  $("destInfo").innerHTML = info.join("<br>");
+  if (d.lat != null) {
+    const pin = L.marker([d.lat, d.lng], { zIndexOffset: 1000 }).bindTooltip(d.name, { permanent: true, direction: "top", offset: [-15, -12] });
+    ringLayer.addLayer(pin);
+    [1, 2].forEach((r) => ringLayer.addLayer(L.circle([d.lat, d.lng], { radius: r * 1000, color: "#2f5d47", weight: 1, dashArray: "4 6", fill: false })));
+    map.flyTo([d.lat, d.lng], 15, { duration: .6 });
+  }
+  render();
+}
+
+function render() {
+  const d = current;
+  const rows = homestays.map((h) => ({ h, dist: d && d.lat != null ? km(d, h) : null }))
+    .filter(({ h, dist }) => (dist == null || dist <= state.dist)
+      && priceNum(h) <= state.price
+      && (!state.early || ["yes", "request"].includes(statusOf(h)))
+      && (!state.sheet || h.shortlist)
+      && (!state.place || !h.listingOnly));
+  const by = {
+    dist: (a, b) => (a.dist ?? 0) - (b.dist ?? 0),
+    price: (a, b) => priceNum(a.h) - priceNum(b.h),
+    rating: (a, b) => (b.h.rating ?? 0) - (a.h.rating ?? 0) || (b.h.reviews ?? 0) - (a.h.reviews ?? 0),
+  }[state.sort];
+  rows.sort(by);
+  const visible = new Set(rows.map((r) => r.h.id));
+  homeMarkers.forEach((m, id) => m.setStyle({ opacity: visible.has(id) ? 1 : .15, fillOpacity: visible.has(id) ? .9 : .12 }));
+  homestays.forEach((h) => {
+    const r = rows.find((x) => x.h.id === h.id);
+    homeMarkers.get(h.id).bindTooltip(`${esc(h.name)}${r && r.dist != null ? " · " + fmtKm(r.dist) : ""}`);
+  });
+  $("count").textContent = `${rows.length} homestay · giá Google cho ${priceDate}`;
+  $("list").innerHTML = rows.length ? rows.map(({ h, dist }) => card(h, dist)).join("") : `<div class="empty">Không có homestay khớp bộ lọc. Thử nới bán kính.</div>`;
+  $("list").querySelectorAll(".card").forEach((el) => el.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    focusHome(el.dataset.id, false);
+  }));
+  if (activeId) $("list").querySelector(`[data-id="${activeId}"]`)?.classList.add("active");
+}
+
+function badge(kind, label, value) {
+  const [cls, txt] = STATUS[value] || STATUS.unknown;
+  return `<span class="badge ${cls}">${label}: ${txt}</span>`;
+}
+
+function card(h, dist) {
+  const rating = h.rating ? `★ ${String(h.rating).replace(".", ",")} (${h.reviews})` : (h.listingOnly ? "Tin cho thuê, chưa có trang Maps" : "");
+  const evid = [];
+  (h.social?.evidence || []).slice(0, 7).forEach((e) => evid.push(
+    `<div class="quote">“${esc(e.quote)}”<small>${esc(e.source_type)}${e.date ? " · " + esc(e.date) : ""} · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">nguồn</a></small></div>`));
+  h.reviewHits.forEach((r) => evid.push(
+    `<div class="quote">“${esc(r.text.slice(0, 260))}${r.text.length > 260 ? "…" : ""}”<small>Review Google Maps</small></div>`));
+  const links = [];
+  if (current && current.lat != null) links.push(`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${current.lat},${current.lng}&destination=${h.lat},${h.lng}&travelmode=walking">Chỉ đường</a>`);
+  links.push(`<a target="_blank" rel="noopener" href="${esc(h.mapsUrl)}">Google Maps</a>`);
+  if (h.web) links.push(`<a target="_blank" rel="noopener" href="${esc(h.web)}">${/facebook/.test(h.web) ? "Facebook" : "Website"}</a>`);
+  const pages = h.social?.pages || {};
+  Object.entries(pages).forEach(([k, u]) => { if (u && u !== h.web && /^https?:/.test(u)) links.push(`<a target="_blank" rel="noopener" href="${esc(u)}">${esc(k[0].toUpperCase() + k.slice(1))}</a>`); });
+  if (h.phone) links.push(`<a href="tel:${esc(h.phone.replace(/\s/g, ""))}">${esc(h.phone)}</a>`);
+  const scanned = h.scanned != null ? `Đã đọc ${h.scanned} review Google, ${h.reviewHitCount} review nhắc tới gửi đồ / đến sớm.` : "Chưa đọc review.";
+  return `<div class="card" data-id="${esc(h.id)}">
+    <div class="row1"><h3>${h.shortlist ? "★ " : ""}${esc(h.name)}</h3>${dist != null ? `<span class="dist">${fmtKm(dist)}</span>` : ""}</div>
+    <div class="meta">${esc(priceText(h))}${rating ? " · " + rating : ""}</div>
+    <div class="meta">${esc(checkText(h))} · cách chợ ${fmtKm(km(h, MARKET))}</div>
+    <div class="badges">${h.shortlist ? '<span class="badge star">Trong sheet</span>' : ""}${badge("l", "Gửi đồ", h.luggage)}${badge("e", "Check-in sớm", h.early)}</div>
+    <div class="detail">
+      <dl>
+        ${h.addr ? `<dt>Địa chỉ</dt><dd>${esc(h.addr)}</dd>` : ""}
+        ${h.sheet?.note ? `<dt>Ghi chú sheet</dt><dd>${esc(h.sheet.note)}</dd>` : ""}
+        ${h.verdictNote ? `<dt>Tóm tắt</dt><dd>${esc(h.verdictNote)}</dd>` : ""}
+        ${h.listingNames?.length ? `<dt>Tin cho thuê</dt><dd>${esc([...new Set(h.listingNames)].slice(0, 3).join(" · "))}</dd>` : ""}
+      </dl>
+      ${evid.join("")}
+      <div class="meta">${esc(scanned)}</div>
+      <div class="links">${links.join("")}</div>
+    </div>
+  </div>`;
+}
+
+function focusHome(id, fromMap) {
+  activeId = fromMap || activeId !== id ? id : null;
+  $("list").querySelectorAll(".card").forEach((el) => el.classList.toggle("active", el.dataset.id === activeId));
+  if (!activeId) return;
+  const h = homestays.find((x) => x.id === id);
+  const el = $("list").querySelector(`[data-id="${id}"]`);
+  if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  else if (fromMap && state.dist !== 99) { state.dist = 99; $("fDist").value = "99"; render(); return focusHome(id, true); }
+  map.panTo([h.lat, h.lng]);
+  homeMarkers.get(id).openTooltip();
+}
+
+$("fDist").onchange = (e) => { state.dist = +e.target.value; render(); };
+$("fPrice").onchange = (e) => { state.price = +e.target.value; render(); };
+$("fSort").onchange = (e) => { state.sort = e.target.value; render(); };
+[["fEarly", "early"], ["fSheet", "sheet"], ["fPlace", "place"]].forEach(([id, key]) => {
+  $(id).onclick = () => { state[key] = !state[key]; $(id).setAttribute("aria-pressed", state[key]); render(); };
+});
+sel.onchange = (e) => select(+e.target.value);
+select(0);
+</script>
+</body>
+</html>

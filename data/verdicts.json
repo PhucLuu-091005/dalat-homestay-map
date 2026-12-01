@@ -1,0 +1,319 @@
+{
+ "adalia-villa-hotel-da-lat": {
+  "luggage": "yes",
+  "early": "request",
+  "note": "Khách kể được gửi vali ở sảnh. Chủ KS trả lời review: check-in sớm có phụ phí; vài khách kể được miễn phí.",
+  "quotes": [
+   6,
+   1,
+   2
+  ]
+ },
+ "am-homestay": {
+  "luggage": "yes",
+  "early": "yes",
+  "note": "Airbnb ghi cho gửi hành lý. Review: khách đến 4h sáng vẫn được nhận phòng; khách khác gửi đồ rồi trưa nhận phòng.",
+  "quotes": [
+   0,
+   1
+  ]
+ },
+ "an-phu-valley-view": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Khách kể được check-in sớm khi còn phòng trống.",
+  "quotes": [
+   0,
+   1
+  ]
+ },
+ "bach-place-dalat": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Hỗ trợ check-in sớm miễn phí nếu còn phòng trống.",
+  "quotes": [
+   1,
+   0
+  ]
+ },
+ "d-home-da-lat-4": {
+  "luggage": "yes",
+  "early": "yes",
+  "note": "Có sảnh chờ, gửi hành lý an toàn; check-in sớm nếu còn phòng.",
+  "quotes": [
+   3,
+   1
+  ]
+ },
+ "d-house-dalat-2-ten-cu-lynn-villa": {
+  "luggage": "yes",
+  "early": "yes",
+  "note": "Cho gửi đồ, dùng WC chung khi đến sớm; check-in sớm khi kịp phòng.",
+  "quotes": [
+   1,
+   7
+  ]
+ },
+ "dalaha-retreat": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Chủ hỗ trợ check-in sớm nếu không có khách. Xa trung tâm.",
+  "quotes": [
+   0,
+   1
+  ]
+ },
+ "dalat-1893-homestay": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Khách kể cô chú cho check-in sớm.",
+  "quotes": [
+   0
+  ]
+ },
+ "delasol-villa-by-hac-living": {
+  "luggage": "unknown",
+  "early": "unknown",
+  "note": "Lưu ý: villa nằm trên dốc cao, kéo vali lên mệt nếu đi xe khách.",
+  "quotes": [
+   1,
+   2
+  ]
+ },
+ "den-long-homestay-coffee": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Khách kể được nhận phòng lúc 6g sáng, không phụ thu.",
+  "quotes": [
+   2,
+   0
+  ]
+ },
+ "do-gia-bao-villas": {
+  "luggage": "no",
+  "early": "yes",
+  "note": "Được nhận phòng sớm; một review kể chủ không cho gửi đồ sau khi trả phòng.",
+  "quotes": [
+   0,
+   1
+  ]
+ },
+ "doc-mer-homestay": {
+  "luggage": "yes",
+  "early": "unknown",
+  "note": "Khách kể home cho để đồ lại giữa 2 lần check-in.",
+  "quotes": [
+   0
+  ]
+ },
+ "enjoy-apartment": {
+  "luggage": "yes",
+  "early": "request",
+  "note": "Khách đến 4h sáng được gửi hành lý; check-in sớm khi có phòng. Một review chờ tới 11h30 vẫn chưa có phòng.",
+  "quotes": [
+   1,
+   0,
+   3
+  ]
+ },
+ "forelsket-2": {
+  "luggage": "unknown",
+  "early": "request",
+  "note": "Check-in sớm có phí bằng nửa giá phòng.",
+  "quotes": [
+   1
+  ]
+ },
+ "homestay-aurora-da-lat": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Check-in sớm miễn phí nếu còn phòng; tính giờ in/out linh hoạt.",
+  "quotes": [
+   2,
+   1
+  ]
+ },
+ "homestay-bo-cong-anh": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Khách đến 5g30 sáng được check-in sớm miễn phí (khi có phòng trống).",
+  "quotes": [
+   1,
+   3
+  ]
+ },
+ "homestay-ngoi-nha-nghieng": {
+  "luggage": "yes",
+  "early": "yes",
+  "note": "Cho để vali khi đến sớm; check-in sớm không phụ thu khi có phòng.",
+  "quotes": [
+   0,
+   2
+  ]
+ },
+ "iza-homestay": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Khách đến 9h sáng được check-in sớm không tính phí.",
+  "quotes": [
+   0,
+   4
+  ]
+ },
+ "jolie-house": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Chủ nhà sắp xếp check-in sớm.",
+  "quotes": [
+   1,
+   0
+  ]
+ },
+ "khach-san-candlepine": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Check-in sớm nếu phòng trống, không phụ phí.",
+  "quotes": [
+   0
+  ]
+ },
+ "kimi-homestay": {
+  "luggage": "yes",
+  "early": "yes",
+  "note": "Hỗ trợ gửi đồ; khách nhận phòng lúc 6h sáng.",
+  "quotes": [
+   0,
+   1
+  ]
+ },
+ "la-em-boutique-villa": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Có review được nhận phòng sớm; một khách nhắn hỏi gửi hành lý không được trả lời.",
+  "quotes": [
+   0,
+   3
+  ]
+ },
+ "little-chai-nho-da-lat": {
+  "luggage": "request",
+  "early": "yes",
+  "note": "Review Google: có phòng trống là cô chú cho check-in sớm. Chỉ trang Ohdidi ghi có gửi hành lý, chưa thấy chủ nhà xác nhận.",
+  "quotes": [
+   1,
+   0
+  ]
+ },
+ "mu-rom-homestay": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Check-in sớm không mất thêm phí.",
+  "quotes": [
+   0
+  ]
+ },
+ "nha-soi-boutique": {
+  "luggage": "yes",
+  "early": "yes",
+  "note": "Khách đến 4h sáng được mở cửa, gửi hành lý; nhiều review được check-in sớm miễn phí khi có phòng. Cách trung tâm ~4km.",
+  "quotes": [
+   13,
+   6,
+   18
+  ]
+ },
+ "one-million-homestay": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Khách đến sớm vẫn được xếp phòng trước 14h.",
+  "quotes": [
+   0
+  ]
+ },
+ "orimi-cafe-homies-da-lat": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Hỗ trợ check-in sớm; có quán cà phê để ngồi chờ.",
+  "quotes": [
+   0
+  ]
+ },
+ "roserie-home-garden-dalat": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Hỗ trợ check-in sớm.",
+  "quotes": [
+   1
+  ]
+ },
+ "the-blue-house-dalat-homestay": {
+  "luggage": "yes",
+  "early": "yes",
+  "note": "Khách đến sớm để hành lý ở phòng khách; được nhận phòng sớm.",
+  "quotes": [
+   3,
+   2,
+   4
+  ]
+ },
+ "thung-lung-may-homestay": {
+  "luggage": "unknown",
+  "early": "request",
+  "note": "Check-in sớm phụ phí 50%, cần báo trước.",
+  "quotes": [
+   1
+  ]
+ },
+ "thung-lung-mo-dream-valley": {
+  "luggage": "unknown",
+  "early": "yes",
+  "note": "Check-in sớm không phụ phí; check-out trễ phụ phí 50%.",
+  "quotes": [
+   3,
+   6
+  ]
+ },
+ "tron-home-in-dalat": {
+  "luggage": "yes",
+  "early": "yes",
+  "note": "Review: khách đến 6h sáng được gửi hành lý, vệ sinh cá nhân, check-in sớm không mất phí khi có phòng. Ở Lang Biang, xa trung tâm.",
+  "quotes": [
+   2,
+   0
+  ]
+ },
+ "win-villa-coffee": {
+  "luggage": "yes",
+  "early": "unknown",
+  "note": "Khách kể được gửi hành lý trước giờ nhận phòng.",
+  "quotes": [
+   0
+  ]
+ },
+ "mong-diep-house": {
+  "luggage": "unknown",
+  "early": "unknown",
+  "note": "Gần nhà xe Hiền Ân.",
+  "quotes": []
+ },
+ "mala-home-coffee": {
+  "luggage": "unknown",
+  "early": "unknown",
+  "note": "",
+  "quotes": [
+   0
+  ]
+ },
+ "feb-house": {
+  "luggage": "unknown",
+  "early": "unknown",
+  "note": "Không thấy thông tin trong 94 review Google và trên MXH. Một khách trong group FB nói đặt thêm đêm hôm trước thì đến là vào phòng được. Nên nhắn hỏi home.",
+  "quotes": []
+ },
+ "the-arix-house-studio": {
+  "luggage": "yes",
+  "early": "request",
+  "note": "Agoda và Trip.com ghi có giữ hành lý. Check-in sớm tùy phòng trống: một khách được miễn phí, một khách trả 230.000đ.",
+  "quotes": []
+ }
+}
