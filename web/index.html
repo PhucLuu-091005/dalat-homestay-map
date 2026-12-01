@@ -61,13 +61,19 @@ header.top p { margin: 0; color: var(--muted); font-size: 12.5px; }
 .count { padding: 8px 20px; color: var(--muted); font-size: 12.5px; }
 .list { overflow-y: auto; flex: 1; padding: 0 12px 20px; }
 .card {
-  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 14px; margin: 8px 0;
-  cursor: pointer; transition: border-color .15s, box-shadow .15s;
+  display: grid; grid-template-columns: 10px 1fr auto; gap: 0 12px; align-items: start;
+  width: 100%; text-align: left; font: inherit; color: inherit;
+  background: #fff; border: 1px solid var(--line); border-radius: var(--radius); padding: 12px 12px 12px 14px; margin: 8px 0;
+  cursor: pointer; transition: border-color .15s, box-shadow .15s, transform .15s;
 }
-.card:hover { border-color: #c9c2b2; }
+.card:hover { border-color: #c9c2b2; box-shadow: 0 2px 10px rgba(31,42,36,.06); }
+.card:focus-visible { outline: 2px solid var(--pine); outline-offset: 2px; }
 .card.active { border-color: var(--pine); box-shadow: 0 0 0 2px var(--pine-soft); }
+.card .dot { width: 10px; height: 10px; border-radius: 50%; margin-top: 5px; }
+.card .chev { color: #b9b3a5; font-size: 18px; line-height: 1; margin-top: 2px; align-self: center; }
+.card .body { min-width: 0; }
 .card .row1 { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
-.card h3 { margin: 0; font-size: 14.5px; font-weight: 600; }
+.card h3 { margin: 0; font-size: 14.5px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .dist { font-weight: 700; color: var(--pine); white-space: nowrap; font-variant-numeric: tabular-nums; }
 .meta { color: var(--muted); font-size: 12.5px; margin-top: 3px; }
 .badges { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
@@ -76,24 +82,74 @@ header.top p { margin: 0; color: var(--muted); font-size: 12.5px; }
 .badge.maybe { background: var(--amber-soft); color: var(--amber); font-weight: 600; }
 .badge.no { background: var(--clay-soft); color: var(--clay); font-weight: 600; }
 .badge.star { background: var(--clay); color: #fff; font-weight: 600; }
-.detail { margin-top: 10px; border-top: 1px dashed var(--line); padding-top: 10px; font-size: 13px; display: none; }
-.card.active .detail { display: block; }
-.detail dl { display: grid; grid-template-columns: 92px 1fr; gap: 3px 10px; margin: 0 0 8px; }
-.detail dt { color: var(--muted); }
-.detail dd { margin: 0; }
-.quote { border-left: 3px solid var(--line); padding: 4px 0 4px 10px; margin: 6px 0; color: #38443d; }
-.quote small { display: block; color: var(--muted); margin-top: 2px; }
-.links { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.links a {
-  font-size: 12.5px; text-decoration: none; color: var(--pine); border: 1px solid var(--pine-soft);
-  background: var(--pine-soft); padding: 4px 9px; border-radius: 8px; font-weight: 500;
+aside { position: relative; overflow: hidden; }
+#detailView {
+  position: absolute; inset: 0; z-index: 5; background: var(--panel);
+  display: flex; flex-direction: column;
+  transform: translateX(-102%); transition: transform .24s cubic-bezier(.2,.8,.2,1); visibility: hidden;
 }
-.links a:hover { border-color: var(--pine); }
+#detailView.open { transform: none; visibility: visible; }
+.dv-bar {
+  display: flex; align-items: center; gap: 8px; padding: 12px 14px; border-bottom: 1px solid var(--line); background: var(--panel);
+}
+.dv-bar button {
+  font: inherit; font-size: 13px; font-weight: 600; color: var(--ink); background: #fff; border: 1px solid var(--line);
+  border-radius: 10px; padding: 7px 12px; cursor: pointer; min-height: 36px;
+}
+.dv-bar button:hover:not(:disabled) { border-color: #c9c2b2; }
+.dv-bar button:disabled { opacity: .4; cursor: default; }
+.dv-bar .pos { margin-left: auto; color: var(--muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.dv-bar .nav { padding: 7px 11px; }
+.dv-body { overflow-y: auto; flex: 1; padding: 18px 20px 32px; }
+.dv-head .tag { display: inline-block; font-size: 11.5px; font-weight: 600; color: #fff; background: var(--clay); border-radius: 999px; padding: 2px 9px; margin-bottom: 8px; }
+.dv-head h2 { font-size: 21px; line-height: 1.25; margin: 0 0 4px; letter-spacing: -.01em; }
+.dv-head .addr { color: var(--muted); font-size: 13px; }
+.dv-head .rating { margin-top: 6px; font-size: 13px; }
+.dv-head .rating b { color: var(--amber); }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 16px 0; }
+.stat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px 11px; }
+.stat .k { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; font-weight: 600; }
+.stat .v { font-size: 16px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.stat .s { font-size: 11.5px; color: var(--muted); }
+.section { margin-top: 18px; }
+.section h4 { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px; }
+.arrive { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.arrive .line { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 11px 14px; }
+.arrive .line + .line { border-top: 1px solid var(--line); }
+.arrive .label { font-weight: 600; }
+.pill { font-size: 12.5px; font-weight: 700; border-radius: 999px; padding: 3px 11px; background: var(--grey-soft); color: var(--muted); white-space: nowrap; }
+.pill.yes { background: var(--pine-soft); color: var(--pine); }
+.pill.maybe { background: var(--amber-soft); color: var(--amber); }
+.pill.no { background: var(--clay-soft); color: var(--clay); }
+.arrive .note { padding: 11px 14px; background: #faf8f2; border-top: 1px solid var(--line); font-size: 13px; color: #38443d; }
+.times { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 18px; }
+.btn {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 42px; padding: 8px 12px;
+  border-radius: 11px; border: 1px solid var(--line); background: #fff; color: var(--ink);
+  font-size: 13.5px; font-weight: 600; text-decoration: none; text-align: center;
+}
+.btn:hover { border-color: var(--pine); }
+.btn.primary { grid-column: 1 / -1; background: var(--pine); border-color: var(--pine); color: #fff; }
+.btn.primary:hover { background: #264d3b; }
+.quote { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 11px 13px; margin: 8px 0; color: #38443d; font-size: 13.5px; }
+.quote .src { display: flex; align-items: center; gap: 6px; margin-top: 7px; font-size: 12px; color: var(--muted); }
+.quote .src a { color: var(--pine); font-weight: 600; text-decoration: none; }
+.srcchip { background: var(--grey-soft); border-radius: 6px; padding: 1px 7px; font-weight: 600; color: #4c5650; }
+.more { font: inherit; font-size: 13px; font-weight: 600; color: var(--pine); background: none; border: 0; padding: 4px 0; cursor: pointer; }
+.dv-foot { display: flex; gap: 8px; padding: 12px 14px; border-top: 1px solid var(--line); background: var(--panel); }
+.dv-foot:empty { display: none; }
+.dv-foot .btn.primary { flex: 1; }
+.dv-foot .btn { flex: 0 0 auto; }
+.foot { margin-top: 18px; font-size: 12px; color: var(--muted); line-height: 1.55; }
 #map { height: 100%; width: 100%; background: #e9e6dc; }
 .legend {
   background: rgba(251,250,246,.95); padding: 8px 10px; border-radius: 10px; border: 1px solid var(--line);
   font: 12px "Be Vietnam Pro", sans-serif; color: var(--ink); line-height: 1.7;
 }
+.legend summary { cursor: pointer; font-weight: 600; list-style: none; }
+.legend summary::-webkit-details-marker { display: none; }
+.legend[open] summary { margin-bottom: 2px; }
 .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; vertical-align: -1px; }
 .leaflet-tooltip { font-family: "Be Vietnam Pro", sans-serif; }
 .market-pin {
@@ -110,6 +166,18 @@ header.top p { margin: 0; color: var(--muted); font-size: 12.5px; }
   header.top { padding: 12px 16px 8px; }
   .picker, .filters, .count { padding-left: 16px; padding-right: 16px; }
   .list { padding: 0 8px 16px; }
+  header.top p { display: none; }
+  aside { overflow-y: auto; }
+  .list { overflow: visible; flex: none; }
+  #detailView {
+    position: fixed; top: 42dvh; left: 0; right: 0; bottom: 0;
+    border-radius: 16px 16px 0 0; box-shadow: 0 -6px 24px rgba(0,0,0,.18);
+    transform: translateY(102%);
+  }
+  .dv-body { padding: 16px 16px 24px; }
+  .stats { gap: 6px; }
+  .stat { padding: 9px; }
+  .stat .v { font-size: 15px; }
 }
 </style>
 </head>
@@ -143,6 +211,16 @@ header.top p { margin: 0; color: var(--muted); font-size: 12.5px; }
     </div>
     <div class="count" id="count"></div>
     <div class="list" id="list"></div>
+    <section id="detailView" aria-label="Chi tiết homestay" aria-hidden="true">
+      <div class="dv-bar">
+        <button id="dvBack" aria-label="Quay lại danh sách">← Danh sách</button>
+        <span class="pos" id="dvPos"></span>
+        <button class="nav" id="dvPrev" aria-label="Homestay trước">‹</button>
+        <button class="nav" id="dvNext" aria-label="Homestay sau">›</button>
+      </div>
+      <div class="dv-body" id="dvBody"></div>
+      <div class="dv-foot" id="dvFoot"></div>
+    </section>
   </aside>
   <div class="mapwrap"><div id="map"></div></div>
 </div>
@@ -196,8 +274,10 @@ L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_M
 
 const legend = L.control({ position: "bottomright" });
 legend.onAdd = () => {
-  const d = L.DomUtil.create("div", "legend");
-  d.innerHTML = `<i style="background:${COLORS.yes}"></i>Cho gửi đồ / check-in sớm<br>
+  const d = L.DomUtil.create("details", "legend");
+  d.open = !matchMedia("(max-width: 820px)").matches;
+  L.DomEvent.disableClickPropagation(d);
+  d.innerHTML = `<summary>Chú thích</summary><i style="background:${COLORS.yes}"></i>Cho gửi đồ / check-in sớm<br>
     <i style="background:${COLORS.request}"></i>Tùy phòng trống, hỏi trước<br>
     <i style="background:${COLORS.unknown}"></i>Chưa có thông tin<br>
     <i style="background:#fff;border:3px solid ${COLORS.request}"></i>Trong sheet<br>
@@ -232,7 +312,7 @@ homestays.forEach((h) => {
     radius: h.shortlist ? 9 : 6, weight: h.shortlist ? 3 : 1.5,
     color: h.shortlist ? COLORS.request : "#fff", fillColor: COLORS[st], fillOpacity: .9,
   }).addTo(homeLayer);
-  m.on("click", () => focusHome(h.id, true));
+  m.on("click", () => focusHome(h.id));
   homeMarkers.set(h.id, m);
 });
 
@@ -274,9 +354,12 @@ function select(i) {
   render();
 }
 
+let rows = [];
+const selLayer = L.layerGroup().addTo(map);
+
 function render() {
   const d = current;
-  const rows = homestays.map((h) => ({ h, dist: d && d.lat != null ? km(d, h) : null }))
+  rows = homestays.map((h) => ({ h, dist: d && d.lat != null ? km(d, h) : null }))
     .filter(({ h, dist }) => (dist == null || dist <= state.dist)
       && priceNum(h) <= state.price
       && (!state.early || ["yes", "request"].includes(statusOf(h)))
@@ -294,65 +377,185 @@ function render() {
     const r = rows.find((x) => x.h.id === h.id);
     homeMarkers.get(h.id).bindTooltip(`${esc(h.name)}${r && r.dist != null ? " · " + fmtKm(r.dist) : ""}`);
   });
-  $("count").textContent = `${rows.length} homestay · giá Google cho ${priceDate}`;
+  $("count").textContent = `${rows.length} homestay · bấm vào một homestay để xem chi tiết`;
   $("list").innerHTML = rows.length ? rows.map(({ h, dist }) => card(h, dist)).join("") : `<div class="empty">Không có homestay khớp bộ lọc. Thử nới bán kính.</div>`;
-  $("list").querySelectorAll(".card").forEach((el) => el.addEventListener("click", (e) => {
-    if (e.target.closest("a")) return;
-    focusHome(el.dataset.id, false);
-  }));
-  if (activeId) $("list").querySelector(`[data-id="${activeId}"]`)?.classList.add("active");
+  $("list").querySelectorAll(".card").forEach((el) => {
+    el.addEventListener("click", () => openDetail(el.dataset.id));
+    el.addEventListener("mouseenter", () => pulse(el.dataset.id, true));
+    el.addEventListener("mouseleave", () => pulse(el.dataset.id, false));
+  });
+  if (activeId) {
+    if (visible.has(activeId)) showDetail(activeId);
+    else closeDetail();
+  }
 }
 
-function badge(kind, label, value) {
+function pulse(id, on) {
+  const m = homeMarkers.get(id);
+  const h = homestays.find((x) => x.id === id);
+  m.setRadius(on ? 12 : (h.shortlist ? 9 : 6));
+  if (on) { m.bringToFront(); m.openTooltip(); } else if (id !== activeId) m.closeTooltip();
+}
+
+function badge(label, value) {
   const [cls, txt] = STATUS[value] || STATUS.unknown;
   return `<span class="badge ${cls}">${label}: ${txt}</span>`;
 }
 
 function card(h, dist) {
-  const rating = h.rating ? `★ ${String(h.rating).replace(".", ",")} (${h.reviews})` : (h.listingOnly ? "Tin cho thuê, chưa có trang Maps" : "");
-  const evid = [];
-  (h.social?.evidence || []).slice(0, 7).forEach((e) => evid.push(
-    `<div class="quote">“${esc(e.quote)}”<small>${esc(e.source_type)}${e.date ? " · " + esc(e.date) : ""} · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">nguồn</a></small></div>`));
-  h.reviewHits.forEach((r) => evid.push(
-    `<div class="quote">“${esc(r.text.slice(0, 260))}${r.text.length > 260 ? "…" : ""}”<small>Review Google Maps</small></div>`));
-  const links = [];
-  if (current && current.lat != null) links.push(`<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${current.lat},${current.lng}&destination=${h.lat},${h.lng}&travelmode=walking">Chỉ đường</a>`);
-  links.push(`<a target="_blank" rel="noopener" href="${esc(h.mapsUrl)}">Google Maps</a>`);
-  if (h.web) links.push(`<a target="_blank" rel="noopener" href="${esc(h.web)}">${/facebook/.test(h.web) ? "Facebook" : "Website"}</a>`);
-  const pages = h.social?.pages || {};
-  Object.entries(pages).forEach(([k, u]) => { if (u && u !== h.web && /^https?:/.test(u)) links.push(`<a target="_blank" rel="noopener" href="${esc(u)}">${esc(k[0].toUpperCase() + k.slice(1))}</a>`); });
-  if (h.phone) links.push(`<a href="tel:${esc(h.phone.replace(/\s/g, ""))}">${esc(h.phone)}</a>`);
-  const scanned = h.scanned != null ? `Đã đọc ${h.scanned} review Google, ${h.reviewHitCount} review nhắc tới gửi đồ / đến sớm.` : "Chưa đọc review.";
-  return `<div class="card" data-id="${esc(h.id)}">
-    <div class="row1"><h3>${h.shortlist ? "★ " : ""}${esc(h.name)}</h3>${dist != null ? `<span class="dist">${fmtKm(dist)}</span>` : ""}</div>
-    <div class="meta">${esc(priceText(h))}${rating ? " · " + rating : ""}</div>
-    <div class="meta">${esc(checkText(h))} · cách chợ ${fmtKm(km(h, MARKET))}</div>
-    <div class="badges">${h.shortlist ? '<span class="badge star">Trong sheet</span>' : ""}${badge("l", "Gửi đồ", h.luggage)}${badge("e", "Check-in sớm", h.early)}</div>
-    <div class="detail">
-      <dl>
-        ${h.addr ? `<dt>Địa chỉ</dt><dd>${esc(h.addr)}</dd>` : ""}
-        ${h.sheet?.note ? `<dt>Ghi chú sheet</dt><dd>${esc(h.sheet.note)}</dd>` : ""}
-        ${h.verdictNote ? `<dt>Tóm tắt</dt><dd>${esc(h.verdictNote)}</dd>` : ""}
-        ${h.listingNames?.length ? `<dt>Tin cho thuê</dt><dd>${esc([...new Set(h.listingNames)].slice(0, 3).join(" · "))}</dd>` : ""}
-      </dl>
-      ${evid.join("")}
-      <div class="meta">${esc(scanned)}</div>
-      <div class="links">${links.join("")}</div>
-    </div>
-  </div>`;
+  const rating = h.rating ? `★ ${String(h.rating).replace(".", ",")} (${h.reviews})` : "";
+  return `<button type="button" class="card${h.id === activeId ? " active" : ""}" data-id="${esc(h.id)}">
+    <span class="dot" style="background:${COLORS[statusOf(h)]}${h.shortlist ? `;box-shadow:0 0 0 2px #fff,0 0 0 4px ${COLORS.request}` : ""}"></span>
+    <span class="body">
+      <span class="row1"><h3>${h.shortlist ? "★ " : ""}${esc(h.name)}</h3>${dist != null ? `<span class="dist">${fmtKm(dist)}</span>` : ""}</span>
+      <div class="meta">${esc(shortPrice(h))}${rating ? " · " + rating : ""}</div>
+      <div class="badges">${badge("Gửi đồ", h.luggage)}${badge("Check-in sớm", h.early)}</div>
+    </span>
+    <span class="chev" aria-hidden="true">›</span>
+  </button>`;
 }
 
-function focusHome(id, fromMap) {
-  activeId = fromMap || activeId !== id ? id : null;
-  $("list").querySelectorAll(".card").forEach((el) => el.classList.toggle("active", el.dataset.id === activeId));
-  if (!activeId) return;
+const shortPrice = (h) => {
+  if (h.priceGoogle) { const [a, b] = h.priceGoogle; return a === b ? `${a}k/đêm` : `${a}k – ${b}k/đêm`; }
+  const m = (h.sheet?.price || h.social?.price || "").match(/\d{3}\s*-\s*\d{3}k?|\d{3}k/);
+  return m ? m[0].replace(/\s/g, "") + (/k$/.test(m[0]) ? "" : "k") + "/đêm" : "Chưa có giá";
+};
+
+const SRC = {
+  "threads post": "Threads", "threads comment": "Bình luận Threads", facebook: "Facebook", instagram: "Instagram",
+  booking: "Booking.com", agoda: "Agoda", "google review": "Review Google", airbnb: "Airbnb",
+};
+const srcLabel = (e) => SRC[e.source_type] || (e.source_url ? new URL(e.source_url).hostname.replace(/^www\./, "") : "Nguồn khác");
+const isNoise = (e) => /@|\d{3} \d{3} \d{2}|Các tiện nghi được ưa chuộng/.test(e.quote);
+
+const ARRIVE_TEXT = {
+  luggage: { yes: "Có", request: "Hỏi trước", no: "Không", unknown: "Chưa rõ" },
+  early: { yes: "Có, nếu còn phòng", request: "Hỏi trước / có thể tính phí", no: "Không", unknown: "Chưa rõ" },
+};
+const pill = (kind, v) => `<span class="pill ${(STATUS[v] || STATUS.unknown)[0]}">${ARRIVE_TEXT[kind][v] || "Chưa rõ"}</span>`;
+
+function detailHTML(h, dist) {
+  const ci = h.sheet?.checkin || h.checkin, co = h.sheet?.checkout || h.checkout;
+  const quotes = [];
+  (h.social?.evidence || []).filter((e) => !isNoise(e)).forEach((e) => quotes.push(
+    `<div class="quote">“${esc(e.quote)}”<div class="src"><span class="srcchip">${esc(srcLabel(e))}</span>${e.date ? esc(e.date) : ""}${e.source_url ? ` · <a href="${esc(e.source_url)}" target="_blank" rel="noopener">Mở nguồn ↗</a>` : ""}</div></div>`));
+  h.reviewHits.forEach((r) => quotes.push(
+    `<div class="quote">“${esc(r.text.slice(0, 280))}${r.text.length > 280 ? "…" : ""}”<div class="src"><span class="srcchip">Review Google</span></div></div>`));
+  const shown = quotes.slice(0, 3).join("");
+  const hidden = quotes.slice(3);
+  const main = [];
+  if (current && current.lat != null) main.push(`<a class="btn primary" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&origin=${current.lat},${current.lng}&destination=${h.lat},${h.lng}&travelmode=walking">Chỉ đường từ ${esc(current.name)} ↗</a>`);
+  else main.push(`<a class="btn primary" target="_blank" rel="noopener" href="${esc(h.mapsUrl)}">Mở Google Maps ↗</a>`);
+  if (h.phone) main.push(`<a class="btn" href="tel:${esc(h.phone.replace(/\s/g, ""))}" title="Gọi ${esc(h.phone)}">Gọi</a>`);
+  $("dvFoot").innerHTML = main.join("");
+  const actions = [];
+  const pages = { ...(h.social?.pages || {}) };
+  if (h.web) { const k = /facebook/.test(h.web) ? "facebook" : "website"; pages[k] = pages[k] || h.web; }
+  Object.entries(pages).forEach(([k, u]) => {
+    if (u && /^https?:/.test(u)) actions.push(`<a class="btn" target="_blank" rel="noopener" href="${esc(u)}">${esc(k[0].toUpperCase() + k.slice(1))} ↗</a>`);
+  });
+  actions.push(`<a class="btn" target="_blank" rel="noopener" href="${esc(h.mapsUrl)}">Google Maps ↗</a>`);
+  if (h.phone) actions.push(`<a class="btn" href="tel:${esc(h.phone.replace(/\s/g, ""))}">${esc(h.phone.replace(/^\+84 /, "0"))}</a>`);
+  const foot = [];
+  if (h.sheet?.note) foot.push(esc(h.sheet.note));
+  if (h.scanned != null) foot.push(`Đã đọc ${h.scanned} review Google; ${h.reviewHitCount} review nhắc tới gửi đồ / đến sớm.`);
+  if (h.listingOnly) foot.push("Homestay này chỉ có tin cho thuê trên Google, chưa có trang Google Maps và review.");
+  if (h.priceGoogle) foot.push(`Giá Google lấy cho ${priceDate}.`);
+  return `
+    <div class="dv-head">
+      ${h.shortlist ? '<span class="tag">★ Trong sheet</span>' : ""}
+      <h2>${esc(h.name)}</h2>
+      ${h.addr ? `<div class="addr">${esc(h.addr)}</div>` : ""}
+      ${h.rating ? `<div class="rating"><b>★ ${String(h.rating).replace(".", ",")}</b> · ${h.reviews} đánh giá Google</div>` : ""}
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="k">Từ điểm đến</div><div class="v">${dist != null ? fmtKm(dist) : "—"}</div><div class="s">đường chim bay</div></div>
+      <div class="stat"><div class="k">Tới chợ</div><div class="v">${fmtKm(km(h, MARKET))}</div><div class="s">Chợ Đà Lạt</div></div>
+      <div class="stat"><div class="k">Giá/đêm</div><div class="v">${esc(shortPrice(h).replace("/đêm", ""))}</div><div class="s">${h.priceGoogle ? "Google" : (h.sheet ? "sheet / MXH" : "")}</div></div>
+    </div>
+    ${h.sheet?.price || h.social?.price && !/unknown/i.test(h.social.price) ? `<div class="meta">Giá chi tiết: ${esc(h.sheet?.price || h.social.price)}</div>` : ""}
+    <div class="section">
+      <h4>Đến sớm (xe tới ${esc(current?.arrive || "05:15")})</h4>
+      <div class="arrive">
+        <div class="line"><span class="label">Gửi đồ trước giờ nhận phòng</span>${pill("luggage", h.luggage)}</div>
+        <div class="line"><span class="label">Check-in sớm</span>${pill("early", h.early)}</div>
+        ${h.verdictNote ? `<div class="note">${esc(h.verdictNote)}</div>` : ""}
+      </div>
+    </div>
+    <div class="section">
+      <h4>Giờ nhận / trả phòng</h4>
+      <div class="times">
+        <div class="stat"><div class="k">Nhận phòng</div><div class="v">${esc(ci || "Chưa rõ")}</div></div>
+        <div class="stat"><div class="k">Trả phòng</div><div class="v">${esc(co || "Chưa rõ")}</div></div>
+      </div>
+    </div>
+    <div class="section"><h4>Liên hệ</h4><div class="actions" style="margin-top:0">${actions.join("")}</div></div>
+    ${quotes.length ? `<div class="section"><h4>Khách và chủ nhà nói gì (${quotes.length})</h4>${shown}
+      ${hidden.length ? `<div id="moreQuotes" hidden>${hidden.join("")}</div><button class="more" id="moreBtn">Xem thêm ${hidden.length} trích dẫn</button>` : ""}</div>` : ""}
+    ${foot.length ? `<div class="foot">${foot.join("<br>")}</div>` : ""}`;
+}
+
+function openDetail(id) {
+  activeId = id;
+  showDetail(id);
   const h = homestays.find((x) => x.id === id);
-  const el = $("list").querySelector(`[data-id="${id}"]`);
-  if (el) el.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  else if (fromMap && state.dist !== 99) { state.dist = 99; $("fDist").value = "99"; render(); return focusHome(id, true); }
-  map.panTo([h.lat, h.lng]);
+  if (current && current.lat != null) {
+    map.flyToBounds(L.latLngBounds([[current.lat, current.lng], [h.lat, h.lng]]).pad(0.35), { duration: .5, maxZoom: 17 });
+  } else map.flyTo([h.lat, h.lng], 16, { duration: .5 });
+}
+
+function showDetail(id) {
+  const i = rows.findIndex((r) => r.h.id === id);
+  const { h, dist } = i >= 0 ? rows[i] : { h: homestays.find((x) => x.id === id), dist: current?.lat != null ? km(current, homestays.find((x) => x.id === id)) : null };
+  $("dvBody").innerHTML = detailHTML(h, dist);
+  $("dvBody").scrollTop = 0;
+  $("dvPos").textContent = i >= 0 ? `${i + 1} / ${rows.length}` : "";
+  $("dvPrev").disabled = i <= 0;
+  $("dvNext").disabled = i < 0 || i >= rows.length - 1;
+  $("moreBtn")?.addEventListener("click", (e) => { $("moreQuotes").hidden = false; e.target.remove(); });
+  const dv = $("detailView");
+  dv.classList.add("open");
+  dv.setAttribute("aria-hidden", "false");
+  $("list").querySelectorAll(".card").forEach((el) => el.classList.toggle("active", el.dataset.id === id));
+  selLayer.clearLayers();
+  if (current && current.lat != null) {
+    selLayer.addLayer(L.polyline([[current.lat, current.lng], [h.lat, h.lng]], { color: "#2f5d47", weight: 3, dashArray: "6 6", opacity: .9 }));
+  }
+  selLayer.addLayer(L.circleMarker([h.lat, h.lng], { radius: 16, color: "#2f5d47", weight: 3, fill: false }));
+  homeMarkers.forEach((m, mid) => mid !== id && m.closeTooltip());
   homeMarkers.get(id).openTooltip();
 }
+
+function closeDetail() {
+  activeId = null;
+  const dv = $("detailView");
+  dv.classList.remove("open");
+  dv.setAttribute("aria-hidden", "true");
+  selLayer.clearLayers();
+  $("list").querySelectorAll(".card.active").forEach((el) => el.classList.remove("active"));
+}
+
+function step(delta) {
+  const i = rows.findIndex((r) => r.h.id === activeId);
+  const next = rows[i + delta];
+  if (next) openDetail(next.h.id);
+}
+
+function focusHome(id) {
+  if (!rows.some((r) => r.h.id === id) && state.dist !== 99) { state.dist = 99; $("fDist").value = "99"; render(); }
+  openDetail(id);
+  $("list").querySelector(`[data-id="${id}"]`)?.scrollIntoView({ block: "nearest" });
+}
+
+$("dvBack").onclick = closeDetail;
+$("dvPrev").onclick = () => step(-1);
+$("dvNext").onclick = () => step(1);
+document.addEventListener("keydown", (e) => {
+  if (!activeId || e.target.matches("select, input")) return;
+  if (e.key === "Escape") closeDetail();
+  if (e.key === "ArrowLeft") step(-1);
+  if (e.key === "ArrowRight") step(1);
+});
 
 $("fDist").onchange = (e) => { state.dist = +e.target.value; render(); };
 $("fPrice").onchange = (e) => { state.price = +e.target.value; render(); };
